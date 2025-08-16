@@ -1,0 +1,10 @@
+CREATE TABLE komik (
+    id SERIAL PRIMARY KEY,
+    judul VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) NOT NULL,
+    penulis VARCHAR(255),
+    penerbit VARCHAR(255),
+    sampul VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+); 

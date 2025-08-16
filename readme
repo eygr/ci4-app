@@ -1,0 +1,3 @@
+video 10 validation menit 9.45 (list errors tidak muncul) diubah pada bagian kontroller komik menjadi 
+'validation' => session('validation') ?? \Config\Services::validation() (GPT)
+'validation' => \Config\Services::validation() (WPU)

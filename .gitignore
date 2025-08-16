@@ -1,0 +1,13 @@
+# dependencies
+/vendor/
+
+# environment
+.env
+
+# system writable data
+/writable/*
+!/writable/index.html
+
+/app/writable/*
+!/app/writable/index.html
+

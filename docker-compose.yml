@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/html
+    # Jalankan container dengan user dan group ID yang sama dengan host agar permission folder img tidak bermasalah
+    user: "${HOST_UID}:${HOST_GID}"
+    environment:
+      - HOST_UID=${HOST_UID}
+      - HOST_GID=${HOST_GID}
+    depends_on:
+      - db
+
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ci4db
+      POSTGRES_USER: ci4user
+      POSTGRES_PASSWORD: ci4pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
